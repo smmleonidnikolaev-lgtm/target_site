@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Таргет агентство</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif;}
+
+    body{background: radial-gradient(circle at top,#120000,#050505 60%);color:#fff;overflow-x:hidden;scroll-behavior:smooth;}
+
+    .nav{position:fixed;top:0;width:100%;display:flex;justify-content:center;gap:22px;padding:16px;background:rgba(0,0,0,0.65);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,0,0,0.15);z-index:10;}
+    .nav a{color:#bbb;font-size:13px;text-decoration:none;}
+    .nav a:hover{color:#ff3b3b;}
+
+    section{padding:90px 0;}
+
+    .container{max-width:1100px;margin:auto;padding:0 20px;}
+
+    .hero{text-align:center;padding:170px 20px 100px;position:relative;}
+
+    h1{font-size:56px;line-height:1.05;margin-bottom:20px;background:linear-gradient(90deg,#ff3b3b,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+    .sub{max-width:800px;margin:auto;color:#c7c7c7;font-size:18px;}
+
+    .btn{display:inline-block;margin-top:25px;padding:14px 26px;border-radius:12px;background:linear-gradient(135deg,#ff1e1e,#7a0000);color:#fff;font-weight:600;text-decoration:none;}
+
+    h2{text-align:center;margin-bottom:35px;font-size:30px;}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+
+    .card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,0,0,0.15);padding:18px;border-radius:14px;text-align:center;}
+
+    .logo{height:28px;display:block;margin:0 auto 8px;object-fit:contain;filter:grayscale(100%) brightness(0.8);opacity:0.85;transition:0.3s;}
+    .card:hover .logo{filter:none;opacity:1;transform:scale(1.05);}
+
+    .label{font-size:13px;color:#bbb;}
+
+    .case{max-width:750px;margin:auto;padding:25px;border-radius:14px;border:1px solid rgba(255,0,0,0.2);background:rgba(255,255,255,0.03);}
+
+    .case b{color:#ff3b3b;}
+
+    .cta{text-align:center;padding:110px 20px;}
+
+    footer{text-align:center;padding:40px;color:#666;font-size:13px;}
+
+    .glow{position:absolute;width:450px;height:450px;background:#ff1e1e;filter:blur(160px);opacity:0.15;top:-140px;left:50%;transform:translateX(-50%);z-index:-1;}
+
+    /* PROCESS FIXED */
+    .flow{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:14px;
+    }
+
+    .step{
+      padding:16px 18px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,0,0,0.2);
+      font-size:14px;
+      width:100%;
+      max-width:520px;
+      text-align:center;
+    }
+
+    .arrow{
+      color:#ff3b3b;
+      font-size:20px;
+    }
+
+  
+
+/* MOBILE ADAPTIVE */
+@media (max-width: 768px) {
+
+  .nav {
+    gap:12px;
+    font-size:12px;
+    padding:10px;
+    overflow-x:auto;
+  }
+
+  .hero {
+    padding:120px 15px 60px;
+  }
+
+  h1 {
+    font-size:32px;
+  }
+
+  .sub {
+    font-size:14px;
+  }
+
+  section {
+    padding:60px 0;
+  }
+
+  h2 {
+    font-size:22px;
+    margin-bottom:25px;
+  }
+
+  .grid {
+    grid-template-columns:1fr;
+  }
+
+  .flow {
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .arrow {
+    justify-content:center;
+    transform:rotate(90deg);
+  }
+
+  .step {
+    min-width:auto;
+  }
+
+  form {
+    width:100%;
+  }
+
+  input, button {
+    font-size:14px;
+  }
+
+}
+
+
+
+/* TIMELINE */
+.timeline {
+  position:relative;
+  max-width:700px;
+  margin:0 auto;
+}
+
+.timeline::before {
+  content:"";
+  position:absolute;
+  left:20px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:rgba(255,255,255,0.1);
+}
+
+.timeline-item {
+  display:flex;
+  gap:20px;
+  margin-bottom:30px;
+  position:relative;
+}
+
+.circle {
+  min-width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#ff3b3b;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:600;
+}
+
+.content h3 {
+  margin-bottom:6px;
+  font-size:16px;
+}
+
+.content p {
+  color:#bbb;
+  font-size:14px;
+  line-height:1.5;
+}
+
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <a href="#platforms">Площадки</a>
+  <a href="#process">Процесс</a>
+  <a href="#services">Услуги</a>
+  <a href="#cases">Кейсы</a>
+  <a href="#why">Почему мы</a>
+  <a href="#lead">Заявка</a>
+</div>
+
+<section class="hero">
+  <div class="glow"></div>
+  <h1>Настройка<br>таргетированной и контекстной рекламы</h1>
+  <div class="sub">Настраиваем рекламу в VK, Telegram, Avito и других площадках.<br><br>⚡ Работаем с бюджетами от 25 000 ₽ — запускаем как коробочные решения, так и полноценное ведение рекламы.</div>
+  <a class="btn" href="#lead">Обсудить проект</a>
+</section>
+
+<section id="platforms">
+  <div class="container">
+    <h2>Подберем для вас более эффективные площадки для рекламы</h2>
+
+    <div class="grid">
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/vk/white"><div class="label">VK Реклама</div></div>
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/telegram/white"><div class="label">Telegram Ads</div></div>
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/avito/white"><div class="label">Avito Ads</div></div>
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/ozon/white"><div class="label">OZON Performance</div></div>
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/sberbank/white"><div class="label">Sber Ads</div></div>
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/facebook/white"><div class="label">Facebook / Instagram*</div></div>
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/yandex/white"><div class="label">Яндекс</div></div>
+      <div class="card"><img class="logo" src="https://cdn.simpleicons.org/yandex/white"><div class="label">РСЯ</div></div>
+    </div>
+
+    <div style="text-align:center;margin-top:30px;color:#888;font-size:12px;">
+      *Meta признана экстремистской организацией и запрещена на территории РФ
+    </div>
+
+    <div style="text-align:center;margin-top:30px;">
+      <a class="btn" href="#lead">Обсудить проект</a>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="container">
+    <h2>Как мы работаем</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="circle">01</div>
+        <div class="content">
+          <h3>Аудит проекта</h3>
+          <p>Разбираем проект, считаем текущие показатели или прогноз при запуске с нуля.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="circle">02</div>
+        <div class="content">
+          <h3>Стратегия</h3>
+          <p>Анализируем конкурентов, выбираем площадки и формируем план запуска.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="circle">03</div>
+        <div class="content">
+          <h3>Запуск</h3>
+          <p>Настраиваем рекламу, подключаем аналитику и необходимые интеграции.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="circle">04</div>
+        <div class="content">
+          <h3>Оптимизация</h3>
+          <p>Улучшаем показатели, тестируем связки и масштабируем рабочие решения.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="circle">05</div>
+        <div class="content">
+          <h3>Отчетность</h3>
+          <p>Показываем результат и планируем следующий этап работ.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .flow-horizontal{
+    display:flex;
+    align-items:stretch;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding-bottom:10px;
+  }
+
+  .step{
+    min-width:220px;
+    padding:16px 18px;
+    border-radius:12px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,0,0,0.2);
+    font-size:14px;
+    text-align:center;
+  }
+
+  .arrow{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#ff3b3b;
+    font-size:20px;
+    min-width:30px;
+  }
+
+  @media(max-width:768px){
+    .flow-horizontal{
+      flex-wrap:wrap;
+    }
+    .arrow{
+      transform:rotate(90deg);
+    }
+  }
+</style>
+
+
+
+<section id="cases">
+  <div class="container">
+    <h2>Кейсы</h2>
+
+    <div style="text-align:center;margin-bottom:20px;color:#888;font-size:13px;max-width:700px;margin-left:auto;margin-right:auto;">
+      Часть кейсов не можем публиковать из-за NDA с клиентами. Ниже — доступные примеры проектов.
+    </div>
+
+    <div class="grid">
+
+      <div class="case">
+        <b>VK Реклама — ниша: услуги</b><br><br>
+        <div class="bar-label">Бюджет: 75 000 ₽</div>
+        <div class="bar"><div style="width:75%"></div></div>
+        <div class="bar-label">Цена заявки: ~380 ₽</div>
+        <div class="bar small"><div style="width:40%"></div></div>
+        <br>
+        <b>Результат:</b> 210 заявок
+      </div>
+
+      <div class="case">
+        <b>Telegram Ads — онлайн-обучение</b><br><br>
+        <div class="bar-label">Бюджет: 95 000 ₽</div>
+        <div class="bar"><div style="width:95%"></div></div>
+        <div class="bar-label">Цена заявки: ~520 ₽</div>
+        <div class="bar small"><div style="width:55%"></div></div>
+        <br>
+        <b>Результат:</b> 145 заявок
+      </div>
+
+      <div class="case">
+        <b>Avito Ads — локальный бизнес</b><br><br>
+        <div class="bar-label">Бюджет: 50 000 ₽</div>
+        <div class="bar"><div style="width:50%"></div></div>
+        <div class="bar-label">Цена заявки: ~330 ₽</div>
+        <div class="bar small"><div style="width:35%"></div></div>
+        <br>
+        <b>Результат:</b> 90+ заявок за месяц
+      </div>
+
+    </div>
+  </div>
+
+  <style>
+    .bar{
+      height:8px;
+      background:rgba(255,255,255,0.08);
+      border-radius:6px;
+      overflow:hidden;
+      margin:6px 0 10px;
+    }
+
+    .bar.small{
+      height:6px;
+    }
+
+    .bar div{
+      height:100%;
+      background:linear-gradient(90deg,#ff3b3b,#7a0000);
+      border-radius:6px;
+    }
+
+    .bar-label{
+      font-size:12px;
+      color:#bbb;
+    }
+  </style>
+</section>
+
+
+
+<section id="stack">
+  <div class="container">
+    <h2>Готовые связки под 80+ направлений</h2>
+    <div class="card" style="text-align:center;max-width:700px;margin:0 auto;">
+      Используем готовые связки и проверенные гипотезы, которые уже дают заявки в разных нишах.
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <h2>Прайс-лист</h2>
+
+    <div class="grid">
+
+      <div class="card" style="border:1px solid rgba(255,59,59,0.6);background:rgba(255,59,59,0.08);">
+        <b style="color:#ff3b3b;">🔥 Тестовый запуск</b><br><br>
+        Быстрый запуск готовой рекламной связки без долгой подготовки<br><br>
+        <b>Что входит:</b><br>
+        • Готовая связка под нишу<br>
+        • Настройка рекламного кабинета<br>
+        • Базовые креативы<br>
+        • Запуск кампании
+        <br><br>
+        <b>15 000 ₽</b>
+      </div>
+
+      <div class="card">
+        <b>Бюджет до 100 000 ₽ / мес</b><br><br>
+        Стоимость ведения:<br>
+        <b>25 000 ₽</b><br><br>
+        Рекламный бюджет: 25 000 – 100 000 ₽
+      </div>
+
+      <div class="card">
+        <b>Бюджет 100 000 – 300 000 ₽ / мес</b><br><br>
+        Стоимость ведения:<br>
+        <b>15 000 ₽ + 8%</b><br><br>
+        от рекламного бюджета
+      </div>
+
+      <div class="card">
+        <b>Бюджет от 300 000 ₽ / мес</b><br><br>
+        Стоимость ведения:<br>
+        <b>10% от бюджета</b><br><br>
+        индивидуальные условия масштабирования
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:25px;color:#888;font-size:13px;">
+      Стоимость зависит от сложности ниши и задач бизнеса
+    </div>
+
+  </div>
+</section>
+
+<section id="lead" class="cta">
+  <div class="container">
+    <h2>Ответим на вопросы</h2>
+    <p>Проведем индивидуальную консультацию и поможем найти подходящее решение</p>
+
+    <form style="max-width:500px;margin:30px auto 0;display:flex;flex-direction:column;gap:12px;">
+      <input type="text" placeholder="Название проекта" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:#0c0c0c;color:#fff;">
+      
+      <input type="text" placeholder="Ссылка на сайт / сообщество" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:#0c0c0c;color:#fff;">
+      
+      <input type="text" placeholder="Цель заявок (например: лиды, продажи)" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:#0c0c0c;color:#fff;">
+      
+      <input type="text" placeholder="Как с вами связаться (Telegram / телефон)" required style="padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.1);background:#0c0c0c;color:#fff;">
+
+      <button type="submit" class="btn">Отправить заявку</button>
+    </form>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 Target Agency<br>
+  ИП Николаев Л. И., ИНН 210990439683, от 14 августа 2019 г.
+</footer>
+
+<script>
+const TOKEN = "YOUR_BOT_TOKEN";
+const CHAT_ID = "YOUR_CHAT_ID";
+
+const form = document.querySelector("form");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const inputs = form.querySelectorAll("input");
+
+  const data = {
+    project: inputs[0].value,
+    link: inputs[1].value,
+    goal: inputs[2].value,
+    contact: inputs[3].value
+  };
+
+  const text = `📥 Новая заявка:
+
+📌 Проект: ${data.project}
+🔗 Ссылка: ${data.link}
+🎯 Цель: ${data.goal}
+📞 Контакт: ${data.contact}`;
+
+  try {
+    await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text: text
+      })
+    });
+
+    form.reset();
+    alert("Заявка отправлена");
+  } catch (err) {
+    alert("Ошибка отправки");
+  }
+});
+</script>
+
+</body>
+</html>
